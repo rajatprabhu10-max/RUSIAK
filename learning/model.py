@@ -5,7 +5,10 @@ import os
 
 class Model:
 
-    def __init__(self, filename="learning/model.json"):
+    def __init__(
+        self,
+        filename="/content/drive/MyDrive/RUSIAK_DATA/models/neuron.json"
+    ):
 
         self.filename = filename
 
@@ -15,6 +18,8 @@ class Model:
             "weight": weight,
             "bias": bias
         }
+
+        os.makedirs(os.path.dirname(self.filename), exist_ok=True)
 
         with open(self.filename, "w") as file:
             json.dump(data, file, indent=4)
