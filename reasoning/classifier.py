@@ -1,20 +1,23 @@
 
-import re
+from reasoning.math_detector import MathDetector
 
 
 class Classifier:
+
+    def __init__(self):
+        self.math_detector = MathDetector()
 
     def classify(self, question):
 
         question = question.lower().strip()
 
-        # Detect direct mathematical expressions
-        math_expression = r"\d+(?:\.\d+)?\s*[\+\-\*/×÷]\s*\d+(?:\.\d+)?"
+        # 1. Use the dedicated Math Detector
+        math_category = self.math_detector.detect(question)
 
-        if re.fullmatch(math_expression, question):
-            return "mathematics"
+        if math_category:
+            return math_category
 
-        # Mathematical keywords
+        # 2. Mathematical keywords
         math_words = [
             "calculate", "solve", "multiply",
             "divide", "addition", "subtract",
@@ -24,7 +27,7 @@ class Classifier:
         if any(word in question for word in math_words):
             return "mathematics"
 
-        # Explanation questions
+        # 3. Explanation questions
         explanation_words = [
             "why", "how does", "how do",
             "explain", "reason"
@@ -33,7 +36,7 @@ class Classifier:
         if any(word in question for word in explanation_words):
             return "explanation"
 
-        # Planning requests
+        # 4. Planning requests
         planning_words = [
             "plan", "schedule", "timetable",
             "organize", "strategy"
@@ -42,7 +45,7 @@ class Classifier:
         if any(word in question for word in planning_words):
             return "planning"
 
-        # Knowledge questions
+        # 5. Knowledge questions
         knowledge_words = [
             "what is", "who is", "define",
             "when was", "where is"
@@ -58,9 +61,12 @@ if __name__ == "__main__":
 
     classifier = Classifier()
 
+    print("===== RUSIAK CLASSIFIER =====")
+    print("Type 'exit' to stop.")
+
     while True:
 
-        question = input("\nEnter a question (exit to stop): ")
+        question = input("\nEnter a question: ")
 
         if question.lower() == "exit":
             break
