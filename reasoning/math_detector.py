@@ -46,7 +46,8 @@ class MathDetector:
 
         # 8. Calculus
         if re.search(
-            r"∫|∑|∏|∂|∞|lim|derivative|differentiate|integrate",
+            r"∫|∑|∏|∂|∞|\blim\b|"
+            r"integrat(?:e|ion)|derivative|differentiate",
             text
         ):
             return "calculus"
