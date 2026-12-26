@@ -4,6 +4,7 @@ import re
 from reasoning.classifier import Classifier
 from reasoning.planner import Planner
 from reasoning.math_solver import MathSolver
+from knowledge.knowledge_engine import KnowledgeEngine
 
 
 class ReasoningEngine:
@@ -13,6 +14,7 @@ class ReasoningEngine:
         self.classifier = Classifier()
         self.planner = Planner()
         self.math_solver = MathSolver()
+        self.knowledge_engine = KnowledgeEngine()
 
     def is_numeric_expression(self, question):
 
@@ -50,7 +52,7 @@ class ReasoningEngine:
         for number, step in enumerate(plan, 1):
             result.append(f"Step {number}: {step}")
 
-        # Step 4: Check whether input is a numerical expression
+        # Step 4: Execute numerical calculations
         if self.is_numeric_expression(question):
 
             calculation = self.math_solver.calculate(question)
@@ -65,12 +67,24 @@ class ReasoningEngine:
 
                 result.append("\nCalculation error: " + calculation["error"])
 
+        # Step 5: Search the knowledge base
         else:
 
-            result.append("\nProcessing status: Plan executed.")
-            result.append(
-                "Problem-solving support for this category is not implemented yet."
-            )
+            knowledge = self.knowledge_engine.search(question)
+
+            if knowledge["found"]:
+
+                result.append("\n===== KNOWLEDGE RETRIEVED =====")
+                result.append(f"Topic: {knowledge['topic']}")
+                result.append(f"Answer: {knowledge['information']}")
+                result.append("\nProcessing status: Knowledge retrieved.")
+
+            else:
+
+                result.append("\nProcessing status: Plan executed.")
+                result.append(
+                    "I don't have relevant information in my knowledge base yet."
+                )
 
         return "\n".join(result)
 
