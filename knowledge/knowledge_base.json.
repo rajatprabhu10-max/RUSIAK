@@ -1,0 +1,17 @@
+{
+    "artificial intelligence": {
+        "definition": "Artificial Intelligence is a field of computer science focused on creating systems that perform tasks requiring human-like intelligence."
+    },
+    "machine learning": {
+        "definition": "Machine Learning is a branch of AI in which systems learn patterns from data."
+    },
+    "deep learning": {
+        "definition": "Deep Learning is a branch of machine learning that uses neural networks with multiple layers."
+    },
+    "neural network": {
+        "definition": "A neural network is a computational model made of interconnected artificial neurons that learn patterns from data."
+    },
+    "python": {
+        "definition": "Python is a high-level programming language known for its readable syntax and broad range of applications."
+    }
+}
