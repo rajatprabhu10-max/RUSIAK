@@ -69,20 +69,19 @@ if __name__ == "__main__":
         output_size=1
     )
 
-    predictions = network.forward(X)
+        predictions = network.forward(X)
+
     targets = np.array([
-    [0],
-    [1],
-    [1],
-    [0]
-])
+        [0],
+        [1],
+        [1],
+        [0]
+    ])
 
-loss = network.calculate_loss(
-    predictions,
-    targets
-)
-
-print("\nInitial loss:", loss)
+    loss = network.calculate_loss(
+        predictions,
+        targets
+    )
 
     print("===== RUSIAK NEURAL NETWORK =====")
 
@@ -92,3 +91,5 @@ print("\nInitial loss:", loss)
 
     print("\nInitial predictions:")
     print(predictions)
+
+    print("\nInitial loss:", loss)
