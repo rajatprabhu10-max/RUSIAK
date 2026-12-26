@@ -1,11 +1,20 @@
 
+import re
+
+
 class Classifier:
 
     def classify(self, question):
 
         question = question.lower().strip()
 
-        # Mathematical problems
+        # Detect direct mathematical expressions
+        math_expression = r"\d+(?:\.\d+)?\s*[\+\-\*/×÷]\s*\d+(?:\.\d+)?"
+
+        if re.fullmatch(math_expression, question):
+            return "mathematics"
+
+        # Mathematical keywords
         math_words = [
             "calculate", "solve", "multiply",
             "divide", "addition", "subtract",
