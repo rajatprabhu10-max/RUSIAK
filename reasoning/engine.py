@@ -1,6 +1,7 @@
 
 from reasoning.classifier import Classifier
 from reasoning.planner import Planner
+from reasoning.math_solver import MathSolver
 
 
 class ReasoningEngine:
@@ -9,6 +10,7 @@ class ReasoningEngine:
 
         self.classifier = Classifier()
         self.planner = Planner()
+        self.math_solver = MathSolver()
 
     def process(self, question):
 
@@ -23,26 +25,38 @@ class ReasoningEngine:
         # Step 2: Generate a reasoning plan
         plan = self.planner.create_plan(question)
 
-        # Step 3: Prepare reasoning output
         result = []
 
         result.append("===== RUSIAK REASONING ENGINE =====")
         result.append(f"Input: {question}")
         result.append(f"Category: {category}")
+
+        # Step 3: Display reasoning plan
         result.append("\nExecution Process:")
 
-        # Step 4: Process each planned step
         for number, step in enumerate(plan, 1):
+            result.append(f"Step {number}: {step}")
 
+        # Step 4: Execute mathematical calculations
+        if category == "arithmetic":
+
+            calculation = self.math_solver.calculate(question)
+
+            if calculation["success"]:
+                result.append("\n===== SOLUTION =====")
+                result.append(f"Answer: {calculation['result']}")
+
+                result.append("\nProcessing status: Calculation completed.")
+
+            else:
+                result.append("\nCalculation error: " + calculation["error"])
+
+        else:
+
+            result.append("\nProcessing status: Plan executed.")
             result.append(
-                f"Step {number}: {step}"
+                "Problem-solving support for this category is not implemented yet."
             )
-
-        # Step 5: Return intermediate result
-        result.append("\nProcessing status: Plan executed.")
-        result.append(
-            "Note: Actual problem solving is not implemented yet."
-        )
 
         return "\n".join(result)
 
