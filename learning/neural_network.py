@@ -49,6 +49,31 @@ class NeuralNetwork:
         self.A2 = self.sigmoid(self.Z2)
 
         return self.A2
+    # Backpropagation
+    def backward(self, X, targets, learning_rate):
+
+        m = X.shape[0]
+
+        # Output layer error
+        dZ2 = self.A2 - targets
+
+        # Output layer gradients
+        dW2 = (self.A1.T @ dZ2) / m
+        db2 = np.sum(dZ2, axis=0, keepdims=True) / m
+
+        # Hidden layer error
+        dZ1 = (dZ2 @ self.W2.T) * self.A1 * (1 - self.A1)
+
+        # Hidden layer gradients
+        dW1 = (X.T @ dZ1) / m
+        db1 = np.sum(dZ1, axis=0, keepdims=True) / m
+
+        # Update weights and biases
+        self.W2 -= learning_rate * dW2
+        self.b2 -= learning_rate * db2
+
+        self.W1 -= learning_rate * dW1
+        self.b1 -= learning_rate * db1
 
 
 if __name__ == "__main__":
