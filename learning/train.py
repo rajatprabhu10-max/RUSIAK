@@ -1,4 +1,7 @@
 
+from learning.model import Model
+
+
 class TrainableNeuron:
 
     def __init__(self, weight=0.5, bias=0.0, learning_rate=0.01):
@@ -19,11 +22,9 @@ class TrainableNeuron:
 
         count = len(inputs)
 
-        # Step 1: Calculate gradients
         for x, expected in zip(inputs, targets):
 
             prediction = self.predict(x)
-
             error = prediction - expected
 
             total_weight_gradient += error * x
@@ -31,13 +32,11 @@ class TrainableNeuron:
 
             total_loss += 0.5 * error ** 2
 
-        # Step 2: Calculate average gradients
         weight_gradient = total_weight_gradient / count
         bias_gradient = total_bias_gradient / count
 
         average_loss = total_loss / count
 
-        # Step 3: Update weight and bias
         self.weight -= self.learning_rate * weight_gradient
         self.bias -= self.learning_rate * bias_gradient
 
@@ -51,7 +50,7 @@ if __name__ == "__main__":
     inputs = [1, 2, 3, 4, 5]
     targets = [2, 4, 6, 8, 10]
 
-    print("===== RUSIAK GRADIENT DESCENT =====")
+    print("===== RUSIAK TRAINING =====")
 
     for epoch in range(2000):
 
@@ -61,16 +60,14 @@ if __name__ == "__main__":
 
             print(
                 "Epoch:", epoch + 1,
-                "| Loss:", round(loss, 6),
-                "| Weight:", round(neuron.weight, 4),
-                "| Bias:", round(neuron.bias, 4)
+                "| Loss:", round(loss, 6)
             )
 
-    print("\n===== FINAL PREDICTIONS =====")
+    print("\n===== TRAINING COMPLETED =====")
 
-    for x in inputs:
+    print("Weight:", neuron.weight)
+    print("Bias:", neuron.bias)
 
-        print(
-            "Input:", x,
-            "| Prediction:", round(neuron.predict(x), 4)
-        )
+    # Save trained model
+    model = Model()
+    model.save(neuron.weight, neuron.bias)
