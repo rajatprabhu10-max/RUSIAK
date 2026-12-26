@@ -53,7 +53,7 @@ if __name__ == "__main__":
 
     print("===== RUSIAK GRADIENT DESCENT =====")
 
-    for epoch in range(200):
+    for epoch in range(2000):
 
         loss = neuron.train(inputs, targets)
 
