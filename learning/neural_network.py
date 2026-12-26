@@ -19,6 +19,24 @@ class NeuralNetwork:
 
         return 1 / (1 + np.exp(-x))
 
+    
+    def calculate_loss(self, predictions, targets):
+
+    epsilon = 1e-8
+
+    predictions = np.clip(
+        predictions,
+        epsilon,
+        1 - epsilon
+    )
+
+    loss = -np.mean(
+        targets * np.log(predictions)
+        + (1 - targets) * np.log(1 - predictions)
+    )
+
+    return loss
+
     # Forward propagation
     def forward(self, X):
 
