@@ -20,7 +20,7 @@ class NeuralNetwork:
         return 1 / (1 + np.exp(-x))
 
     
-            def calculate_loss(self, predictions, targets):
+    def calculate_loss(self, predictions, targets):
 
         epsilon = 1e-8
 
