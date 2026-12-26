@@ -1,4 +1,6 @@
 
+import re
+
 from reasoning.classifier import Classifier
 from reasoning.planner import Planner
 from reasoning.math_solver import MathSolver
@@ -11,6 +13,17 @@ class ReasoningEngine:
         self.classifier = Classifier()
         self.planner = Planner()
         self.math_solver = MathSolver()
+
+    def is_numeric_expression(self, question):
+
+        pattern = r"[0-9\s.+\-*/%^()×÷]+"
+
+        if not re.fullmatch(pattern, question):
+            return False
+
+        operators = "+-*/%^×÷"
+
+        return any(symbol in question for symbol in operators)
 
     def process(self, question):
 
@@ -37,18 +50,19 @@ class ReasoningEngine:
         for number, step in enumerate(plan, 1):
             result.append(f"Step {number}: {step}")
 
-        # Step 4: Execute mathematical calculations
-        if category == "arithmetic":
+        # Step 4: Check whether input is a numerical expression
+        if self.is_numeric_expression(question):
 
             calculation = self.math_solver.calculate(question)
 
             if calculation["success"]:
+
                 result.append("\n===== SOLUTION =====")
                 result.append(f"Answer: {calculation['result']}")
-
                 result.append("\nProcessing status: Calculation completed.")
 
             else:
+
                 result.append("\nCalculation error: " + calculation["error"])
 
         else:
