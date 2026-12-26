@@ -1,47 +1,99 @@
+
+from reasoning.classifier import Classifier
+
+
 class Planner:
 
     def __init__(self):
-        self.steps = []
+        self.classifier = Classifier()
 
     def create_plan(self, problem):
 
-        self.steps = []
+        problem = problem.strip()
 
-        if not problem.strip():
+        if not problem:
             return ["No problem provided."]
 
-        self.steps.append(
-            "Understand the problem"
-        )
+        category = self.classifier.classify(problem)
 
-        self.steps.append(
-            "Identify the available information"
-        )
+        # Mathematical reasoning workflow
+        if category in [
+            "mathematics", "arithmetic", "powers",
+            "roots", "fractions", "algebra",
+            "equations", "calculus", "trigonometry",
+            "statistics", "linear_algebra"
+        ]:
 
-        self.steps.append(
-            "Determine what needs to be solved"
-        )
+            return [
+                "Identify the mathematical problem",
+                "Extract the given information",
+                "Identify the relevant mathematical concepts",
+                "Develop a solution approach",
+                "Solve and verify the result"
+            ]
 
-        self.steps.append(
-            "Develop a possible solution"
-        )
+        # Explanation workflow
+        elif category == "explanation":
 
-        self.steps.append(
-            "Verify the solution"
-        )
+            return [
+                "Identify the main question",
+                "Understand the underlying concept",
+                "Identify relevant causes or factors",
+                "Connect the information logically",
+                "Formulate a clear explanation"
+            ]
 
-        return self.steps
+        # Planning workflow
+        elif category == "planning":
+
+            return [
+                "Identify the main objective",
+                "Determine the available resources",
+                "Break the objective into smaller tasks",
+                "Arrange tasks in a logical order",
+                "Review the proposed plan"
+            ]
+
+        # Knowledge workflow
+        elif category == "knowledge":
+
+            return [
+                "Identify the subject",
+                "Determine the information required",
+                "Retrieve relevant knowledge",
+                "Organize the information",
+                "Prepare a clear answer"
+            ]
+
+        # General workflow
+        else:
+
+            return [
+                "Understand the input",
+                "Identify the main objective",
+                "Determine relevant information",
+                "Develop a possible response",
+                "Review the response"
+            ]
 
 
 if __name__ == "__main__":
 
     planner = Planner()
 
-    question = input("Enter a problem: ")
+    print("===== RUSIAK ADAPTIVE PLANNER =====")
+    print("Type 'exit' to stop.")
 
-    plan = planner.create_plan(question)
+    while True:
 
-    print("\nRUSIAK Planning Process:")
+        question = input("\nEnter a problem: ")
 
-    for number, step in enumerate(plan, 1):
-        print(f"{number}. {step}")
+        if question.lower() == "exit":
+            break
+
+        plan = planner.create_plan(question)
+
+        print("\nRUSIAK Reasoning Plan:")
+
+        for number, step in enumerate(plan, 1):
+            print(f"{number}. {step}")
