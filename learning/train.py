@@ -57,7 +57,7 @@ if __name__ == "__main__":
 
         loss = neuron.train(inputs, targets)
 
-        if (epoch + 1) % 20 == 0:
+        if (epoch + 1) % 200 == 0:
 
             print(
                 "Epoch:", epoch + 1,
