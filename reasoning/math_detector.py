@@ -1,3 +1,4 @@
+
 import re
 
 
@@ -7,52 +8,28 @@ class MathDetector:
 
         text = question.lower().strip()
 
-        # 1. Arithmetic expressions
-        arithmetic = r"[\d\s().+\-*/×÷^]+"
+        # 1. Calculus
+        if re.search(
+            r"∫|∑|∏|∂|∞|\blim\b|"
+            r"integrat(?:e|ion|ing)|derivative|differentiate|"
+            r"\bd\s*/\s*d\s*[a-z]\b|"
+            r"\bd\s*[a-z]\s*/\s*d\s*[a-z]\b",
+            text
+        ):
+            return "calculus"
 
-        if re.fullmatch(arithmetic, text) and re.search(r"\d", text):
-            if re.search(r"[+\-*/×÷^]", text):
-                return "arithmetic"
-
-        # 2. Powers and exponentiation
-        if re.search(r"\*\*|\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]", text):
-            return "powers"
-
-        # 3. Roots
+        # 2. Roots
         if re.search(r"√|∛|sqrt|cbrt", text):
             return "roots"
 
-        # 4. Fractions
-        if re.search(r"\b\d+\s*/\s*\d+\b|fraction", text):
-            return "fractions"
-
-        # 5. Algebra
-        if re.search(r"\b(algebra|polynomial|factorize|factorise)\b", text):
-            return "algebra"
-
-        if re.search(r"\b\d+\s*[a-z]\s*[+\-=]", text):
-            return "algebra"
-
-        # 6. Equations and inequalities
-        if re.search(r"=|≤|≥|≠|<|>", text):
-            return "equations"
-
-        # 7. Trigonometry
+        # 3. Trigonometry
         if re.search(
             r"\b(sin|cos|tan|cot|sec|cosec|csc)\b|°",
             text
         ):
             return "trigonometry"
 
-        # 8. Calculus
-        if re.search(
-            r"∫|∑|∏|∂|∞|\blim\b|"
-            r"integrat(?:e|ion)|derivative|differentiate",
-            text
-        ):
-            return "calculus"
-
-        # 9. Statistics
+        # 4. Statistics
         if re.search(
             r"\b(mean|median|mode|variance|standard deviation|"
             r"probability|statistics)\b",
@@ -60,7 +37,7 @@ class MathDetector:
         ):
             return "statistics"
 
-        # 10. Linear algebra
+        # 5. Linear algebra
         if re.search(
             r"\b(matrix|matrices|determinant|vector|eigenvalue|"
             r"eigenvector)\b",
@@ -68,7 +45,36 @@ class MathDetector:
         ):
             return "linear_algebra"
 
-        # 11. General mathematics topics
+        # 6. Fractions
+        if re.search(r"\b\d+\s*/\s*\d+\b|fraction", text):
+            return "fractions"
+
+        # 7. Algebra
+        if re.search(
+            r"\b(algebra|polynomial|factorize|factorise)\b",
+            text
+        ):
+            return "algebra"
+
+        if re.search(r"\b\d+\s*[a-z]\s*[+\-=]", text):
+            return "algebra"
+
+        # 8. Equations and inequalities
+        if re.search(r"=|≤|≥|≠|<|>", text):
+            return "equations"
+
+        # 9. Powers
+        if re.search(r"\*\*|\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]", text):
+            return "powers"
+
+        # 10. Basic arithmetic
+        arithmetic = r"[\d\s().+\-*/×÷]+"
+
+        if re.fullmatch(arithmetic, text) and re.search(r"\d", text):
+            if re.search(r"[+\-*/×÷]", text):
+                return "arithmetic"
+
+        # 11. General mathematics
         if re.search(
             r"\b(mathematics|mathematical|geometry|arithmetic)\b",
             text
