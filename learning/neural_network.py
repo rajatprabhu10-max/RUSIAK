@@ -70,6 +70,19 @@ if __name__ == "__main__":
     )
 
     predictions = network.forward(X)
+    targets = np.array([
+    [0],
+    [1],
+    [1],
+    [0]
+])
+
+loss = network.calculate_loss(
+    predictions,
+    targets
+)
+
+print("\nInitial loss:", loss)
 
     print("===== RUSIAK NEURAL NETWORK =====")
 
